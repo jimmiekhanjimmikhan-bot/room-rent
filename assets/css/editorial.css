@@ -59,3 +59,23 @@
 .more-categories{margin:34px 0}
 @media(max-width:760px){.category-tool-panel,.newsletter{align-items:flex-start;flex-direction:column}.section-heading{align-items:flex-start;flex-direction:column}.article-sidebar{max-height:none}}
 @media(prefers-reduced-motion:reduce){.editorial-card,.category-pills a,.latest-item{transition:none}.editorial-card:hover,.category-pills a:hover,.latest-item:hover{transform:none}}
+
+/* Search library and editorial discovery */
+.search-panel{max-width:900px;margin:28px 0;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:20px;background:var(--paper)}
+.search-panel label{display:block;margin:12px 0 7px;font-weight:750}
+.search-panel input,.search-panel select{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg,#fff);color:var(--ink);font:inherit}
+.search-panel input:focus-visible,.search-panel select:focus-visible{outline:3px solid #bd8a42;outline-offset:2px}
+.search-count{font-size:13px;color:var(--muted);margin:16px 0}
+.search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.search-result{display:block;padding:19px;border:1px solid var(--line);border-radius:15px;background:var(--paper);color:inherit;text-decoration:none;transition:border-color .18s,transform .18s}
+.search-result:hover{border-color:var(--green);transform:translateY(-2px)}
+.search-result small,.result-type{display:block;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.search-result h2{font:700 21px Georgia,serif;line-height:1.25;margin:9px 0}
+.search-result p{font-size:14px;color:var(--muted)}
+.search-result span{font-size:13px;font-weight:750;color:var(--green)}
+.search-empty{padding:20px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.pagination{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.pagination button{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.pagination button[aria-current=page]{background:#203d30;color:#fff;border-color:#203d30}
+.pagination button:focus-visible{outline:3px solid #bd8a42;outline-offset:3px}
+@media(max-width:600px){.search-results{grid-template-columns:1fr}}
