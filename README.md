@@ -23,3 +23,10 @@ The production domain has not yet been confirmed. Add canonical URLs and a sitem
 
 ## Quality checks still required
 Run browser testing on current Android and desktop browsers, verify all calculator formulas against trusted references, check accessibility and keyboard use, and run Lighthouse against the deployed site before describing it as launch-ready.
+
+
+## Editorial design library
+- Room-by-room category pages for bathroom, bedroom, kitchen, living room, lighting, and furniture.
+- Six original practical guides with links to relevant calculators.
+- Editorial images are loaded from Unsplash; image availability and licensing/attribution requirements should be reviewed before commercial launch.
+- Newsletter interest is currently directed to the Contact page; no mailing-list service or subscriber storage is configured.
