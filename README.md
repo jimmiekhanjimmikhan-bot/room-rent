@@ -38,3 +38,13 @@ Run browser testing on current Android and desktop browsers, verify all calculat
 - Added Article structured data to the six current practical guides and verified their in-page table-of-contents anchors.
 - Category pages now provide an editorial contact CTA. A real opt-in newsletter, subscriber storage and email delivery still require a mailing-list provider and its credentials; no fake subscription flow is presented.
 - The publishing date in structured article metadata is the current site editorial date used for this release and should be updated when articles are republished.
+
+
+## Premium editorial discovery update
+- Added a practical bathroom storage guide covering measurements, daily-use zones, moisture exposure, shower niches, maintenance and a pre-purchase checklist.
+- Expanded the client-side resource search with a guide/tool filter, live result counts and accessible pagination. Search works locally and does not transmit search terms to a server.
+- Linked the new guide from the bathroom collection, design library and homepage journal highlights.
+- Added responsive search-result, filter and pagination styling with visible keyboard focus states.
+- Editorial policy clarifies the publication byline, limits of professional review, calculator assumptions, dated market information, corrections and safety responsibilities.
+- The resource catalogue is maintained in `assets/js/search.js`; add a matching item there whenever a new guide or calculator is published.
+- A genuine mailing list, verified author credentials, independent technical review and automatic publishing feed are not claimed or simulated. They require real provider access, verified contributors and a maintained publishing workflow.
