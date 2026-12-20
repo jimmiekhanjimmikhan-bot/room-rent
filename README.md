@@ -1,3 +1,25 @@
 # Rent & Room Tools
 
-Separate page rebuild in progress.
+A lightweight collection of room-planning calculators and rent comparison tools.
+
+## Main features
+- Interactive rent-versus-space comparison for selected Pakistani cities using clearly labelled legacy illustrative rates.
+- Calculators for paint, wallpaper, tile, flooring, drywall, lighting, furniture sizing, renovation planning, solar and property finance.
+- Local-device saved calculation history and light/dark theme preference.
+- Responsive static HTML, CSS and JavaScript. No account is required for calculator use.
+
+## Run locally
+Open `index.html` in a modern browser, or serve this folder with any static web server. Keep the `assets` directory beside the HTML files.
+
+## Important limitations
+- Calculator outputs are planning estimates, not professional designs, quotations, legal advice or engineering calculations.
+- Kitchen and bathroom cost rates are illustrative placeholders and must be checked against current local supplier and contractor quotes before being used for decisions.
+- Rent comparison city rates are retained legacy prototype assumptions, not verified current market data.
+- Marla conventions vary by locality.
+- Saved calculation history and theme preference use browser local storage on the current device only.
+
+## Deployment and SEO
+The production domain has not yet been confirmed. Add canonical URLs and a sitemap with the final HTTPS domain before public launch. `robots.txt` currently permits crawling and intentionally does not advertise an unconfirmed sitemap.
+
+## Quality checks still required
+Run browser testing on current Android and desktop browsers, verify all calculator formulas against trusted references, check accessibility and keyboard use, and run Lighthouse against the deployed site before describing it as launch-ready.
