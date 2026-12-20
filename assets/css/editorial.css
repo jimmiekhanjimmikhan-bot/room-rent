@@ -22,3 +22,40 @@
 .newsletter-note{font-size:13px;color:#dce9df}
 @media(max-width:760px){.editorial-hero,.article-layout{grid-template-columns:1fr}.editorial-grid,.latest-list{grid-template-columns:1fr 1fr}.article-sidebar{position:static}}
 @media(max-width:480px){.editorial-grid,.latest-list{grid-template-columns:1fr}.editorial-hero{padding:22px}}
+
+
+/* Editorial polish: responsive rhythm, accessible focus and richer content blocks */
+.editorial-hero{box-shadow:0 18px 48px rgba(19,43,32,.12);overflow:hidden}
+.editorial-hero h2{font-size:clamp(28px,4vw,44px);line-height:1.08;max-width:16ch;margin:10px 0 14px}
+.editorial-hero img{min-height:260px}
+.editorial-grid{align-items:stretch}
+.editorial-card{height:100%;display:flex;flex-direction:column}
+.editorial-card img{aspect-ratio:5/4}
+.editorial-card div{display:flex;flex:1;flex-direction:column}
+.editorial-card h3{line-height:1.25}
+.editorial-card .card-read{display:inline-block;margin-top:auto;padding-top:18px;color:var(--green);font-weight:750;font-size:13px}
+.editorial-card:focus-visible,.category-pills a:focus-visible,.article-sidebar a:focus-visible,.latest-item a:focus-visible,.newsletter-link:focus-visible{outline:3px solid #bd8a42;outline-offset:4px}
+.category-pills a{transition:background .18s,border-color .18s,transform .18s}
+.category-pills a:hover{background:var(--paper);border-color:var(--green);transform:translateY(-1px)}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:38px 0 10px}
+.section-heading h2{margin:0}
+.section-heading>a{font-size:14px;font-weight:700;text-decoration:none;color:var(--green);white-space:nowrap}
+.category-tool-panel{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:36px 0;padding:clamp(20px,4vw,32px);border:1px solid var(--line);border-radius:20px;background:var(--paper)}
+.category-tool-panel h2{margin:4px 0 8px}.category-tool-panel p{max-width:65ch;margin:0;color:var(--muted)}
+.latest-list{margin:18px 0 36px}.latest-item{transition:transform .18s,border-color .18s}.latest-item:hover{transform:translateY(-2px);border-color:var(--green)}
+.latest-item a{display:block;line-height:1.4}.latest-item small{text-transform:uppercase;letter-spacing:.045em;font-size:10px}
+.newsletter{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(22px,4vw,36px)}
+.newsletter h2{color:#fff;margin:4px 0 8px}.newsletter p{max-width:66ch;margin-bottom:0}
+.newsletter .eyebrow{color:#e8c88f}
+.newsletter-link{display:inline-flex;align-items:center;gap:10px;flex-shrink:0;padding:13px 18px;border:1px solid rgba(255,255,255,.38);border-radius:999px;text-decoration:none;color:#f1ca82;font-weight:800}
+.article-byline{align-items:center;gap:8px 18px}
+.article-byline span+span:before{content:"";display:inline-block;width:4px;height:4px;margin:0 12px 2px 0;border-radius:50%;background:var(--gold)}
+.article-sidebar{max-height:calc(100vh - 110px);overflow:auto}
+.article-sidebar a:hover{color:var(--green)}
+.article-body h2,.article-body h3{scroll-margin-top:100px}
+.article-body ul,.article-body ol{padding-left:24px}
+.article-body li{margin:8px 0}
+.article-body img{max-width:100%;height:auto;border-radius:14px}
+.more-categories{margin:34px 0}
+@media(max-width:760px){.category-tool-panel,.newsletter{align-items:flex-start;flex-direction:column}.section-heading{align-items:flex-start;flex-direction:column}.article-sidebar{max-height:none}}
+@media(prefers-reduced-motion:reduce){.editorial-card,.category-pills a,.latest-item{transition:none}.editorial-card:hover,.category-pills a:hover,.latest-item:hover{transform:none}}
