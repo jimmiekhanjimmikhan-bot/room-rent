@@ -30,3 +30,11 @@ Run browser testing on current Android and desktop browsers, verify all calculat
 - Six original practical guides with links to relevant calculators.
 - Editorial images are loaded from Unsplash; image availability and licensing/attribution requirements should be reviewed before commercial launch.
 - Newsletter interest is currently directed to the Contact page; no mailing-list service or subscriber storage is configured.
+
+
+## Editorial experience update
+- Rebuilt all six room/topic category pages with distinct hero imagery, featured reading, practical-tool links, journal highlights and cross-category navigation.
+- Refined the design-guides landing page and responsive editorial styling, including visible keyboard focus and reduced-motion handling.
+- Added Article structured data to the six current practical guides and verified their in-page table-of-contents anchors.
+- Category pages now provide an editorial contact CTA. A real opt-in newsletter, subscriber storage and email delivery still require a mailing-list provider and its credentials; no fake subscription flow is presented.
+- The publishing date in structured article metadata is the current site editorial date used for this release and should be updated when articles are republished.
