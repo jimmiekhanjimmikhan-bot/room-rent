@@ -1,1 +1,63 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rent vs Space Comparison | Rent & Room Tools</title><meta name="description" content="Compare indicative rent-per-square-foot estimates for cities in Punjab, Islamabad and Gilgit-Baltistan."><link rel="stylesheet" href="assets/css/styles.css"></head><body><header class="top"><nav class="nav"><a class="brand" href="index.html">Rent &amp; Room Tools</a><div class="links"><a href="index.html">Home</a><a href="real-estate.html">Real Estate</a><a href="about.html">About</a></div></nav></header><main class="wrap"><p class="eyebrow">Pakistan city comparison</p><h1>Same rent. Different space.</h1><p class="lead">The original prototype includes city rates in PKR per square foot per month. They are retained as legacy estimates, not verified live market data.</p><section class="panel"><h2>Legacy rate assumptions</h2><p>Islamabad 85; Lahore 68; Rawalpindi 55; Faisalabad 38; Gujranwala 36; Sialkot 35; Multan 34; Sargodha 27; Bahawalpur 26; Gilgit 24; Skardu 22; Hunza 16; Chilas 14; Gahkuch 13; Khaplu 12.</p><p class="muted">Before using these figures for decisions, validate them against dated listings and local agents. Compare similar property types and usable-area definitions.</p></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare monthly rent and indicative floor space across Pakistani cities. Explore how the same budget may translate into different estimated room sizes.">
+<meta name="theme-color" content="#176044">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rent vs Space Comparison | Rent & Room Tools">
+<meta property="og:description" content="Compare rent budgets and indicative floor space across Pakistani cities.">
+<title>Rent vs Space Comparison | Rent &amp; Room Tools</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+.compare-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}.compare-hero{background:linear-gradient(135deg,#173e31,#255e48);color:#fff;border-radius:20px;padding:24px}.compare-hero p{color:#dcebe2}.compare-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.compare-form .field input,.compare-form .field select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;font:inherit}.compare-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.city-result{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.city-result h3{margin:0 0 4px;font:700 22px Georgia,serif}.metric{font-size:clamp(24px,4vw,34px);font-weight:800;color:var(--green);line-height:1.2;margin:10px 0}.room-visual{height:190px;background:#e9e5db;border-radius:12px;display:grid;place-items:center;overflow:hidden;margin:14px 0;perspective:600px}.room-floor{width:min(76%,260px);height:110px;background:linear-gradient(135deg,#d8c6a5,#bca783);border:5px solid #8e806b;transform:skewY(-8deg) rotateX(48deg);position:relative;box-shadow:12px 18px 18px #0002}.room-floor:before{content:"";position:absolute;left:12%;top:16%;width:34%;height:34%;background:#e8e0cf;border:5px solid #758c7b;box-shadow:0 7px 0 #64796a}.room-floor:after{content:"";position:absolute;right:12%;bottom:12%;width:30%;height:30%;background:#9c6d4b;border:4px solid #75503a}.bar-track{height:10px;background:#e8e5dd;border-radius:10px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,#176044,#c28b36);border-radius:10px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.note{font-size:13px;color:var(--muted)}.comparison-summary{padding:16px;background:#f1ecdf;border-radius:12px;margin-top:16px}.source-note{border-left:4px solid var(--gold);padding:12px 15px;background:#f6f1e7;border-radius:8px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:700px){.compare-intro,.compare-results{grid-template-columns:1fr}.compare-form{grid-template-columns:1fr}.room-visual{height:160px}}@media print{.top,.actions,.compare-intro,.compare-form-wrap,footer{display:none!important}body{background:white}.wrap{padding:0}.city-result{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav" aria-label="Main navigation"><a class="brand" href="index.html">Rent &amp; Room Tools</a><div class="links"><a href="index.html">Home</a><a href="real-estate.html">Real Estate</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></nav></header>
+<main class="wrap">
+<p class="eyebrow">Pakistan city comparison</p>
+<div class="compare-intro"><div><h1>Same budget. How much space?</h1><p class="lead">Compare the estimated floor area your monthly rent could represent in two cities. Change the budget and cities to explore the difference.</p></div><div class="compare-hero"><h2>Compare before you move</h2><p>Use the estimates as a starting point, then check current listings for the same property type, neighbourhood and condition.</p></div></div>
+<section class="panel compare-form-wrap" aria-labelledby="inputs-title"><h2 id="inputs-title">Your comparison</h2><form id="rent-form" class="compare-form">
+<div class="field"><label for="city-a">First city</label><select id="city-a" required></select></div>
+<div class="field"><label for="rent-a">Monthly rent in first city (PKR)</label><input id="rent-a" type="number" min="1" max="100000000" step="100" value="50000" required></div>
+<div class="field"><label for="city-b">Second city</label><select id="city-b" required></select></div>
+<div class="field"><label for="rent-b">Monthly rent in second city (PKR)</label><input id="rent-b" type="number" min="1" max="100000000" step="100" value="50000" required></div>
+<div class="field"><label for="property-type">Property type</label><select id="property-type"><option>General residential estimate</option><option>Apartment</option><option>House / portion</option></select></div>
+<div class="field"><label for="rate-adjust">Estimate adjustment</label><select id="rate-adjust"><option value="1">Use listed legacy assumption</option><option value=".9">Assume 10% lower rate</option><option value="1.1">Assume 10% higher rate</option><option value="1.2">Assume 20% higher rate</option></select></div>
+<button type="submit">Compare space</button>
+</form><p class="note">All amounts are in Pakistani rupees (PKR). The estimate is based on a historical illustrative rate assumption, not a live quote.</p></section>
+<section aria-live="polite" aria-atomic="true"><div id="results" class="compare-results"></div><div id="summary" class="comparison-summary" hidden></div></section>
+<div class="actions"><button type="button" id="share-btn">Share comparison</button><button type="button" id="copy-btn" class="button">Copy link</button><button type="button" id="print-btn" class="button">Print / Save PDF</button></div>
+<section class="panel"><h2>How the estimate works</h2><p>Estimated floor area = monthly rent ÷ illustrative monthly rent per square foot. This simple calculation does not account for neighbourhood, building age, furnishing, floor level, utilities, security, property condition or listing availability.</p><div class="source-note"><strong>Important data note:</strong> The city rates below are legacy prototype assumptions retained for continuity. They have not been independently verified or refreshed against dated market listings. Do not use them as current market prices or as the sole basis for a rental decision.</div><p class="note">For a fair comparison, compare similar property types and usable-area definitions. The marla and square-foot conventions can also vary by locality.</p></section>
+</main>
+<footer>Rent &amp; Room Tools · Planning estimates only. Verify current rents and property details locally.</footer>
+<script>
+(function(){
+'use strict';
+const rates={'Islamabad':85,'Lahore':68,'Rawalpindi':55,'Faisalabad':38,'Gujranwala':36,'Sialkot':35,'Multan':34,'Sargodha':27,'Bahawalpur':26,'Gilgit':24,'Skardu':22,'Hunza / Karimabad':16,'Chilas':14,'Gahkuch / Ghizer':13,'Khaplu':12};
+const a=document.getElementById('city-a'),b=document.getElementById('city-b');
+Object.keys(rates).forEach((city,i)=>{const x=document.createElement('option');x.value=city;x.textContent=city;a.append(x);const y=x.cloneNode(true);b.append(y);});
+a.value='Lahore';b.value='Islamabad';
+const form=document.getElementById('rent-form'),results=document.getElementById('results'),summary=document.getElementById('summary');
+function fmt(n){return Math.round(n).toLocaleString('en-PK');}
+function card(city,rent,rate,area,scale){return '<article class="city-result"><h3>'+city+'</h3><p class="note">Monthly budget: PKR '+fmt(rent)+'</p><div class="metric">'+area.toFixed(1)+' sq ft</div><p class="note">Estimated floor area · illustrative only</p><div class="room-visual" role="img" aria-label="Schematic room footprint proportional to estimated area"><div class="room-floor" style="width:'+Math.max(30,Math.min(90,area/scale*90))+'%;height:'+Math.max(45,Math.min(130,area/scale*115))+'px"></div></div><p><strong>Assumed rate:</strong> PKR '+rate.toFixed(1)+' / sq ft / month</p><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:'+Math.max(3,Math.min(100,area/scale*100))+'%"></div></div></article>';}
+function calculate(updateUrl){const ca=a.value,cb=b.value,ra=Number(document.getElementById('rent-a').value),rb=Number(document.getElementById('rent-b').value),adj=Number(document.getElementById('rate-adjust').value);if(!Number.isFinite(ra)||!Number.isFinite(rb)||ra<=0||rb<=0){results.innerHTML='<p class="note">Enter a monthly rent greater than zero for both cities.</p>';summary.hidden=true;return;}
+const rateA=rates[ca]*adj,rateB=rates[cb]*adj,areaA=ra/rateA,areaB=rb/rateB,scale=Math.max(areaA,areaB);
+results.innerHTML=card(ca,ra,rateA,areaA,scale)+card(cb,rb,rateB,areaB,scale);
+const diff=Math.abs(areaA-areaB),winner=areaA>=areaB?ca:cb,pct=Math.min(999,(diff/Math.max(1,Math.min(areaA,areaB)))*100);
+summary.hidden=false;summary.innerHTML='<strong>'+winner+' shows the larger estimated area</strong> by '+diff.toFixed(1)+' sq ft ('+pct.toFixed(1)+'% compared with the smaller estimate). This is a modelled comparison, not a confirmed listing result.';
+if(updateUrl){const u=new URL(location.href);u.searchParams.set('city1',ca);u.searchParams.set('rent1',ra);u.searchParams.set('city2',cb);u.searchParams.set('rent2',rb);u.searchParams.set('adjust',adj);history.replaceState(null,'',u);}
+}
+form.addEventListener('submit',e=>{e.preventDefault();calculate(true);});
+['city-a','city-b','rent-a','rent-b','rate-adjust'].forEach(id=>document.getElementById(id).addEventListener('change',()=>calculate(true)));
+const params=new URLSearchParams(location.search);if(rates[params.get('city1')])a.value=params.get('city1');if(rates[params.get('city2')])b.value=params.get('city2');if(params.has('rent1'))document.getElementById('rent-a').value=params.get('rent1');if(params.has('rent2'))document.getElementById('rent-b').value=params.get('rent2');if(params.has('adjust'))document.getElementById('rate-adjust').value=params.get('adjust');
+calculate(false);
+document.getElementById('copy-btn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);document.getElementById('copy-btn').textContent='Link copied';}catch(e){window.prompt('Copy this comparison link:',location.href);}});
+document.getElementById('share-btn').addEventListener('click',()=>{const text='My rent and space comparison: '+location.href;if(navigator.share){navigator.share({title:'Rent vs Space Comparison',text,url:location.href}).catch(()=>{});}else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');}});
+document.getElementById('print-btn').addEventListener('click',()=>window.print());
+})();
+</script>
+</body>
+</html>
