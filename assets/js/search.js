@@ -1,0 +1,21 @@
+(()=>{'use strict';const items=[
+['A Practical Guide to Planning a Bathroom Shower','Bathroom Decor · Guide','Plan shower dimensions, waterproofing, drainage, glass and controls.','bathroom-shower-planning.html'],
+['How to Choose Bathroom Tapware That Lasts','Bathroom Decor · Guide','Compare basin compatibility, finishes, water pressure and maintenance.','bathroom-tapware-guide.html'],
+['A Layered Lighting Plan for a More Restful Bedroom','Bedroom Decor · Guide','Plan ambient, task and reading light for a comfortable bedroom.','bedroom-lighting-guide.html'],
+['Kitchen Layout Basics: Workflow, Storage and Lighting','Kitchen Decor · Guide','Understand kitchen work zones, circulation, storage and task lighting.','kitchen-layout-basics.html'],
+['How to Choose the Right Living Room Rug Size','Living Room Decor · Guide','Use furniture placement and room proportions to choose a rug.','living-room-rug-guide.html'],
+['A Simple Guide to Layering Light at Home','Lighting Ideas · Guide','Combine ambient, task and accent lighting for useful, comfortable rooms.','lighting-plan-basics.html'],
+['Bathroom Renovation Planner','Bathroom · Calculator','Create an indicative bathroom renovation budget from area and finish level.','bathroom-renovation.html'],
+['Kitchen Renovation Planner','Kitchen · Calculator','Estimate an indicative kitchen renovation budget and contingency.','kitchen-renovation.html'],
+['Paint Calculator','Materials · Calculator','Estimate paintable wall area and approximate paint quantity.','paint.html'],
+['Wallpaper Calculator','Materials · Calculator','Estimate wall area and wallpaper rolls with a waste allowance.','wallpaper.html'],
+['Tile Calculator','Materials · Calculator','Estimate floor tile quantity with a planning waste allowance.','tile.html'],
+['Flooring Calculator','Materials · Calculator','Estimate floor area and flooring boxes required.','flooring.html'],
+['Trim and Molding Calculator','Finishing · Calculator','Estimate trim length and standard board quantities.','trim-and-molding.html'],
+['Rug Size Guide Tool','Furniture · Calculator','Explore rug sizing and furniture placement.','rug-size.html'],
+['Lighting Requirement Calculator','Lighting · Calculator','Estimate target lumens for a room area and lighting level.','led-light-requirement.html'],
+['Furniture Layout Planner','Furniture · Calculator','Estimate furniture coverage for a room footprint.','furniture-layout.html'],
+['Interior Design Style Quiz','Design · Tool','Explore a starting design direction from colour, material and layout preferences.','interior-design-style-quiz.html'],
+['Rent vs Space','Property · Comparison','Compare indicative rent and floor area across selected Pakistani cities.','rent-vs-space.html'],
+['Marla and Kanal Converter','Property · Calculator','Convert marla and kanal using a clearly stated area convention.','marla-kanal-converter.html']
+];const input=document.querySelector('#site-search'),results=document.querySelector('#search-results'),count=document.querySelector('#search-count'),empty=document.querySelector('#search-empty');if(!input||!results)return;const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function render(){const q=input.value.trim().toLowerCase();const found=items.filter(x=>!q||x.join(' ').toLowerCase().includes(q));results.replaceChildren();found.forEach(x=>{const a=document.createElement('a');a.className='search-result';a.href=x[3];a.innerHTML='<small>'+esc(x[1])+'</small><h2>'+esc(x[0])+'</h2><p>'+esc(x[2])+'</p><span>Open resource →</span>';results.append(a)});count.textContent=found.length+' of '+items.length+' resources';empty.hidden=found.length!==0;}input.addEventListener('input',render);render();})();
