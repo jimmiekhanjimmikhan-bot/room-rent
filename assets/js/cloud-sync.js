@@ -22,6 +22,7 @@ $("#rrt-google").onclick=async()=>{try{await signInWithPopup(auth,provider)}catc
 $("#rrt-email-toggle").onclick=()=>{$("#rrt-email-form").hidden=!$("#rrt-email-form").hidden};
 $("#rrt-email-form").onsubmit=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,$("#rrt-email").value.trim(),$("#rrt-password").value)}catch(err){say("Sign-in failed: "+err.message)}};
 $("#rrt-create").onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$("#rrt-email").value.trim(),$("#rrt-password").value)}catch(e){say("Account creation failed: "+e.message)}};
-sync.onclick=async()=>{try{await saveCloud();await loadCloud()}catch(e){say("Cloud save failed: "+e.message+". Check Firestore is enabled and rules allow each signed-in user to access only their own users/{uid}/projects data.")}};\n$("#rrt-restore").onclick=()=>{if(!cloudPlan)return;localStorage.setItem(KEY,JSON.stringify(cloudPlan));say("Cloud plan restored to this device. Reloading Room Studio…");location.reload()};
+sync.onclick=async()=>{try{await saveCloud();await loadCloud()}catch(e){say("Cloud save failed: "+e.message+". Check Firestore is enabled and rules allow each signed-in user to access only their own users/{uid}/projects data.")}};
+$("#rrt-restore").onclick=()=>{if(!cloudPlan)return;localStorage.setItem(KEY,JSON.stringify(cloudPlan));say("Cloud plan restored to this device. Reloading Room Studio…");location.reload()};
 $("#rrt-signout").onclick=()=>signOut(auth);
 window.RRTCloud={save:saveCloud,get user(){return currentUser}};
