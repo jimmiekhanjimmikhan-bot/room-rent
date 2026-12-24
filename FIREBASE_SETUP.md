@@ -42,3 +42,15 @@ Open `/admin.html`, sign in with the approved account, review the 15 illustrativ
 - Never put a service-account JSON file or Admin SDK private key in this static website or GitHub repository.
 - Do not loosen the `rentRoomTools/admins` or `rentRoomTools/cityRates` write rules to public access.
 - The rent figures are planning assumptions, not verified live market data. Record sources and review dates before presenting them as current market estimates.
+
+
+## Premium admin portal preview (temporary demo only)
+
+Open `/admin.html?demo=1` to preview the redesigned control room without Firebase authentication.
+
+- Demo email: `demo@local.test`
+- Demo password: `RoomToolsDemo2026!`
+
+**Important:** This is a public, hardcoded demo credential for interface preview only. Demo mode is deliberately read-only and does not authenticate to Firebase or write database data. Anyone who knows the URL and demo credentials can open the preview. Do not use these credentials for real administration. Remove the demo-mode block before treating the portal as production-ready.
+
+The live admin login remains Firebase Email/Password plus the `rentRoomTools/admins/{uid}` allowlist. Site settings are stored at `rentRoomTools/siteSettings`; the current public frontend does not yet consume every setting, so saving them does not automatically change every public page.
