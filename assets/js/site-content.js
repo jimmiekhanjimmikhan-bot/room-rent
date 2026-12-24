@@ -1,0 +1,12 @@
+import {initializeApp,getApps} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getDatabase,ref,get} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+const config={apiKey:"AIzaSyBvYhSPNW8wS4bOsUoRw6BzWbffgsVyeo",authDomain:"nexora-79c9e.firebaseapp.com",databaseURL:"https://nexora-79c9e-default-rtdb.firebaseio.com/",projectId:"nexora-79c9e",storageBucket:"nexora-79c9e.firebasestorage.app",messagingSenderId:"683771727471",appId:"1:683771727471:web:e6ee1b8d1ad98b2228c79a"};
+const app=getApps().find(x=>x.name==="rent-room-public-content")||initializeApp(config,"rent-room-public-content"),db=getDatabase(app);
+(async()=>{try{
+ const [brandSnap,toolsSnap]=await Promise.all([get(ref(db,"rentRoomTools/branding")),get(ref(db,"rentRoomTools/customTools"))]);
+ const brand=brandSnap.val()||{};
+ if(brand.heroUrl){const hero=document.querySelector(".premium-hero");if(hero){hero.style.backgroundImage="linear-gradient(90deg,rgba(248,247,244,.96),rgba(248,247,244,.76)),url("+JSON.stringify(brand.heroUrl)+")";hero.style.backgroundSize="cover";hero.style.backgroundPosition="center";}}
+ if(brand.logoUrl){document.querySelectorAll(".brand").forEach(el=>{const img=document.createElement("img");img.src=brand.logoUrl;img.alt="Rent & Room Tools";img.style.cssText="display:block;max-width:190px;max-height:48px;object-fit:contain";el.replaceChildren(img);});}
+ const items=toolsSnap.val()||{},active=Object.values(items).filter(x=>x&&x.active&&x.title&&x.url);
+ if(active.length){const section=document.querySelector("#calculators");if(section){const heading=document.createElement("div");heading.className="custom-tool-heading";heading.style.cssText="grid-column:1/-1;padding:18px 0 4px;font-weight:700";heading.textContent="New tools & resources";section.append(heading);active.forEach(item=>{const link=document.createElement("a");link.className="tile";link.href=item.url;const title=document.createElement("h3");title.textContent=item.title;const desc=document.createElement("p");desc.textContent=item.description||item.category||"Explore this resource";link.replaceChildren(title,desc);section.append(link);});}}
+ }catch(e){console.warn("Managed site content unavailable; using built-in defaults.",e);}})();
