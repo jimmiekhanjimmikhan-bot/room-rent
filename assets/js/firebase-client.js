@@ -17,6 +17,6 @@ const app = initializeApp(firebaseConfig, "rent-room-tools");
 const database = getDatabase(app);
 
 export async function getPublicCityRates() {
-  const snapshot = await get(ref(database, "cityRates"));
+  const snapshot = await get(ref(database, "rentRoomTools/cityRates"));
   return snapshot.exists() ? snapshot.val() : null;
 }
