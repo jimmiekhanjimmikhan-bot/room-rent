@@ -18,7 +18,7 @@ It is currently a responsive web application and transferable codebase, **not a 
 - Room Studio for local moodboards, furniture planning, material exploration and printable planning outputs.
 - Searchable calculator and guide directory.
 - Room-by-room editorial library for bathroom, bedroom, kitchen, living room, lighting and furniture topics.
-- Local-device saved plans, calculation history and theme preference. These are browser-local, not cloud-synchronised user accounts.
+- Local-device saved plans, calculation history and theme preference.\n- Firebase Authentication UI (Google + email/password) and a Room Studio cloud save/restore flow using Firestore; this requires enabling Firestore, Google/email providers, authorized domains and deploying `firestore.rules` in the configured Firebase project before it is live.
 - Firebase-backed admin foundation for city-rate assumptions and site settings.
 - Content Studio for homepage logo/hero assets and custom directory links, subject to Firebase Storage configuration and admin custom-claim setup.
 - Responsive HTML/CSS/JavaScript frontend; calculator use does not require visitor sign-in.
@@ -35,7 +35,7 @@ It is currently a responsive web application and transferable codebase, **not a 
 
 Open `index.html` in a modern browser, or serve the repository with any static web server. Keep the `assets` directory beside the HTML files.
 
-## Admin and Firebase setup
+## Cloud account setup\n\nThe Room Studio cloud account panel is available on `studio.html`. Before production use, enable Google and Email/Password providers in Firebase Authentication, enable Cloud Firestore, add the deployed domain to Authentication authorized domains, and deploy `firestore.rules`. The rules restrict each user to their own `users/{uid}/projects/*` documents. The current web config still points to the existing shared development Firebase project; it has not been migrated to a dedicated Rent & Room project.\n\nCloud sync currently covers the Room Studio plan only; it does not yet sync every calculator history or create a multi-project workspace.\n\n## Admin and Firebase setup
 
 Read [FIREBASE_SETUP.md](FIREBASE_SETUP.md) before enabling live admin functions. The admin portal is at `/admin.html`. Live access requires:
 1. Firebase Email/Password Authentication enabled.
