@@ -6,7 +6,7 @@ These are deterministic reference cases for manual/automated regression. Outputs
 |---|---|---|
 | paint | 80,45,12,1,4,21,15,1 | 2919 sq ft; 32.4 litres |
 | rent-affordability | 150000,40000,10000 | 26.7%; PKR 100,000 remaining |
-| mortgage | 15000000,20,18,20 | PKR 12,000,000 loan; approx PKR 185,? monthly |
+| mortgage | 15000000,20,18,20 | PKR 12,000,000 loan; approx PKR 185,197/month; total approx PKR 44,447,372 |
 | marla-kanal-converter | 5 | 1361.25 sq ft; 126.4645 sq m; 0.250 kanal |
 | tile | 12,10,12 | 120 sq ft; 132 tiles incl 10% waste |
 | flooring | 14,12,20 | 168 sq ft; 10 boxes incl 10% waste |
