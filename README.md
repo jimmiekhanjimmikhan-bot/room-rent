@@ -1,58 +1,71 @@
 # Rent & Room Tools
 
-A lightweight collection of room-planning calculators and rent comparison tools.
+**A browser-based rental, room-planning and home-improvement toolkit** for renters, landlords, property professionals and homeowners.
 
-## Main features
-- Interactive rent-versus-space comparison for selected Pakistani cities using clearly labelled legacy illustrative rates.
-- Calculators for paint, wallpaper, tile, flooring, drywall, lighting, furniture sizing, renovation planning, solar and property finance.
-- Local-device saved calculation history and light/dark theme preference.
-- Responsive static HTML, CSS and JavaScript. No account is required for calculator use.
+Live demo: https://room-rent-plum.vercel.app/  
+Source: https://github.com/jimmiekhanjimmikhan-bot/room-rent
+
+## Product positioning
+
+Rent & Room Tools sits at the intersection of **PropTech / rental planning** and **home-improvement utilities**. Its strongest commercial angle is a niche property-planning toolkit that helps people compare indicative rent value, plan rooms, estimate materials and prepare renovation budgets.
+
+It is currently a responsive web application and transferable codebase, **not a proven subscription SaaS business**. There is no claim of recurring revenue, paying customers, traffic, or live property-listing inventory.
+
+## Included product features
+
+- Rent-versus-space comparison for selected Pakistani cities, with administrator-editable illustrative city-rate assumptions.
+- 29 built-in calculators and planning utilities covering rent affordability, mortgage estimates, moving costs, room dimensions, paint, wallpaper, tile, flooring, lighting, solar, renovation and furniture sizing.
+- Room Studio for local moodboards, furniture planning, material exploration and printable planning outputs.
+- Searchable calculator and guide directory.
+- Room-by-room editorial library for bathroom, bedroom, kitchen, living room, lighting and furniture topics.
+- Local-device saved plans, calculation history and theme preference. These are browser-local, not cloud-synchronised user accounts.
+- Firebase-backed admin foundation for city-rate assumptions and site settings.
+- Content Studio for homepage logo/hero assets and custom directory links, subject to Firebase Storage configuration and admin custom-claim setup.
+- Responsive HTML/CSS/JavaScript frontend; calculator use does not require visitor sign-in.
+
+## Technology
+
+- Static HTML, CSS and vanilla JavaScript.
+- Firebase modular Web SDK for selected admin/public content features.
+- Firebase Authentication (Email/Password) and Realtime Database allowlist design for admin access.
+- Firebase Storage for managed branding uploads, subject to the setup steps in `FIREBASE_SETUP.md`.
+- Vercel-compatible static deployment.
 
 ## Run locally
-Open `index.html` in a modern browser, or serve this folder with any static web server. Keep the `assets` directory beside the HTML files.
 
-## Important limitations
+Open `index.html` in a modern browser, or serve the repository with any static web server. Keep the `assets` directory beside the HTML files.
+
+## Admin and Firebase setup
+
+Read [FIREBASE_SETUP.md](FIREBASE_SETUP.md) before enabling live admin functions. The admin portal is at `/admin.html`. Live access requires:
+1. Firebase Email/Password Authentication enabled.
+2. An owner account created in Firebase Authentication.
+3. The owner's UID allowlisted at `rentRoomTools/admins/{uid} = true`.
+4. Carefully merged Realtime Database rules.
+5. Firebase Storage enabled and the supplied Storage rules deployed.
+6. A server-issued `admin: true` custom claim for uploads; never set privileged claims from browser code.
+
+The repository's demo mode is a UI preview only. It must not be presented as a live authenticated admin account or used for real customer data.
+
+## Important limitations and buyer diligence
+
+- No verified revenue, paying customers, traffic, subscriber base, or conversion history is represented in this repository.
+- The site does not currently provide live property listings, tenant/landlord accounts, lease management, rent collection, payment processing, customer orders, or a production CRM.
+- Custom directory items are links/resources, not a no-code calculator builder. A new calculator requires its own tested page and formula.
+- Admin overview does not fabricate visitor analytics. Customer accounts, orders, payments, messaging and audit logs are not connected.
+- Firebase project configuration currently references a shared development project. A buyer should migrate to a buyer-owned Firebase project and rotate/restrict keys and access before production use.
+- Firebase Storage upload functionality needs the deployment and custom-claim steps above; do not assume it is live until tested.
+- City rent rates are illustrative prototype assumptions, not verified current market quotations or live listing data.
+- Kitchen and bathroom cost rates are illustrative and must be checked against current local supplier and contractor quotes.
 - Calculator outputs are planning estimates, not professional designs, quotations, legal advice or engineering calculations.
-- Kitchen and bathroom cost rates are illustrative placeholders and must be checked against current local supplier and contractor quotes before being used for decisions.
-- Rent comparison city rates are retained legacy prototype assumptions, not verified current market data.
-- Marla conventions vary by locality.
-- Saved calculation history and theme preference use browser local storage on the current device only.
+- Saved plans and theme preferences use browser local storage on the current device only.
+- Editorial images are loaded from Unsplash; commercial licensing/attribution and image availability must be reviewed by the buyer.
+- A final custom domain, verified analytics, real mailing-list provider, payment provider and production monitoring are not included as active services.
 
-## Deployment and SEO
-The production domain has not yet been confirmed. Add canonical URLs and a sitemap with the final HTTPS domain before public launch. `robots.txt` currently permits crawling and intentionally does not advertise an unconfirmed sitemap.
+## Quality checks required before production launch
 
-## Quality checks still required
-Run browser testing on current Android and desktop browsers, verify all calculator formulas against trusted references, check accessibility and keyboard use, and run Lighthouse against the deployed site before describing it as launch-ready.
+Test every calculator formula against trusted references, verify Firebase rules and Storage uploads in a buyer-owned project, test admin access and public content updates, check keyboard accessibility and mobile/desktop layouts, review image rights, and run Lighthouse against the deployed site. No browser-level or live Firebase verification is claimed by this README.
 
+## Buyer handover
 
-## Editorial design library
-- Room-by-room category pages for bathroom, bedroom, kitchen, living room, lighting, and furniture.
-- Six original practical guides with links to relevant calculators.
-- Editorial images are loaded from Unsplash; image availability and licensing/attribution requirements should be reviewed before commercial launch.
-- Newsletter interest is currently directed to the Contact page; no mailing-list service or subscriber storage is configured.
-
-
-## Editorial experience update
-- Rebuilt all six room/topic category pages with distinct hero imagery, featured reading, practical-tool links, journal highlights and cross-category navigation.
-- Refined the design-guides landing page and responsive editorial styling, including visible keyboard focus and reduced-motion handling.
-- Added Article structured data to the six current practical guides and verified their in-page table-of-contents anchors.
-- Category pages now provide an editorial contact CTA. A real opt-in newsletter, subscriber storage and email delivery still require a mailing-list provider and its credentials; no fake subscription flow is presented.
-- The publishing date in structured article metadata is the current site editorial date used for this release and should be updated when articles are republished.
-
-
-## Premium editorial discovery update
-- Added a practical bathroom storage guide covering measurements, daily-use zones, moisture exposure, shower niches, maintenance and a pre-purchase checklist.
-- Expanded the client-side resource search with a guide/tool filter, live result counts and accessible pagination. Search works locally and does not transmit search terms to a server.
-- Linked the new guide from the bathroom collection, design library and homepage journal highlights.
-- Added responsive search-result, filter and pagination styling with visible keyboard focus states.
-- Editorial policy clarifies the publication byline, limits of professional review, calculator assumptions, dated market information, corrections and safety responsibilities.
-- The resource catalogue is maintained in `assets/js/search.js`; add a matching item there whenever a new guide or calculator is published.
-- A genuine mailing list, verified author credentials, independent technical review and automatic publishing feed are not claimed or simulated. They require real provider access, verified contributors and a maintained publishing workflow.
-
-
-## Editorial quality additions
-- Added a bathroom lighting guide with task-based planning, product-rating checks and clear electrical safety boundaries.
-- Added an editorial team and review-standards page that transparently describes the collective byline without inventing individual credentials or professional endorsements.
-- Added a bathroom FAQ section and matching FAQ structured data to answer common measurement, material, safety and estimate-limit questions.
-- Search catalogue now includes the new guide and editorial-team page; homepage and category journal links were updated.
-- Automatic latest-post feeds, real newsletter subscriptions, named credentialled authors and independent technical sign-off remain intentionally unclaimed until a real publishing system, service account or qualified reviewers are in place.
+See [SALE_OVERVIEW.md](SALE_OVERVIEW.md) for the asset summary and [BUYER_HANDOVER.md](BUYER_HANDOVER.md) for a transfer checklist. The buyer should receive the source repository, deployment configuration guidance, design assets present in the repository and documentation. Account ownership, hosting, domain, Firebase, analytics and third-party services must be transferred or recreated explicitly; never transfer private credentials in source code.
