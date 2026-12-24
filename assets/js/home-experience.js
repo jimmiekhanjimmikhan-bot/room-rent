@@ -8,6 +8,17 @@ Object.keys(rates).forEach(c=>{cityA.add(new Option(c,c));cityB.add(new Option(c
 cityA.value='Lahore';cityB.value='Skardu';
 function render(){const b=+budget.value,target=+area.value;$('#budget-output').textContent=fmt(b);$('#space-output').textContent=target+'–'+(target+80)+' sq ft';[[cityA.value,'a'],[cityB.value,'b']].forEach(([city,k])=>{const sqft=b/rates[city];const w=Math.max(34,Math.min(92,42+sqft/target*25)),h=Math.max(34,Math.min(92,40+sqft/target*22));const box=$('#floor-'+k);box.style.setProperty('--room-w',w+'%');box.style.setProperty('--room-h',h+'%');$('#city-'+k+'-name').textContent=city;$('#city-'+k+'-area').textContent=sqft.toFixed(0)+' sq ft est.';});const aa=b/rates[cityA.value],bb=b/rates[cityB.value];$('#space-insight').textContent=aa>=bb?cityA.value+' offers the larger modelled area':cityB.value+' offers the larger modelled area';}
 [budget,area,cityA,cityB].forEach(el=>el.addEventListener('input',render));[cityA,cityB].forEach(el=>el.addEventListener('change',render));render();
+// Prefer administrator-maintained Firebase rates; keep the original values as an offline fallback.
+import('./firebase-client.js').then(({getPublicCityRates})=>getPublicCityRates()).then(remote=>{
+ if(!remote||typeof remote!=='object')return;
+ Object.entries(remote).forEach(([city,value])=>{const rate=Number(value);if(Number.isFinite(rate)&&rate>0)rates[city]=rate;});
+ const a=cityA.value,b=cityB.value;
+ cityA.replaceChildren();cityB.replaceChildren();
+ Object.keys(rates).forEach(city=>{cityA.add(new Option(city,city));cityB.add(new Option(city,city));});
+ cityA.value=Object.prototype.hasOwnProperty.call(rates,a)?a:'Lahore';
+ cityB.value=Object.prototype.hasOwnProperty.call(rates,b)?b:'Skardu';
+ render();
+}).catch(()=>{/* Firebase unavailable: preserve the original local assumptions. */});
 // Existing directory links are retained and progressively enhanced into tool cards.
 const anchors=$$('#calculators a.tile');const icons=['M4 4h16v16H4z M4 10h16 M10 4v16','M3 12h18 M12 3v18 M6 6l12 12','M4 5h16v14H4z M8 9h8 M8 13h5','M3 20h18 M5 16l4-5 4 3 6-9','M4 18V6h16v12z M8 14l3-3 3 2 3-4'];
 anchors.forEach((a,i)=>{a.classList.add('tool-card');const name=a.textContent.trim();const desc={'Marla and Kanal':'Convert traditional land units into square feet and square metres.','Solar Calculator':'Estimate system size and panel quantity from energy use.','Shelf Sag':'Explore shelf deflection with a live beam estimate.','Paint Calculator':'Estimate wall coverage and paint quantities.','Tile Calculator':'Plan floor area, tile count and waste allowance.','Rent Affordability':'Check rent against monthly income and commitments.'}[name]||'A practical planning tool with a clear, editable estimate.';const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.35');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.classList.add('tool-icon');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',icons[i%icons.length]);svg.append(path);const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent=desc;const badge=document.createElement('span');badge.className='tool-badge';badge.textContent=['LIVE ESTIMATE','BLUEPRINT TOOL','PKR READY'][i%3];a.replaceChildren(svg,h,p,badge);});
