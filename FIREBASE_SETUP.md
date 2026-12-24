@@ -54,3 +54,27 @@ Open `/admin.html?demo=1` to preview the redesigned control room without Firebas
 **Important:** This is a public, hardcoded demo credential for interface preview only. Demo mode is deliberately read-only and does not authenticate to Firebase or write database data. Anyone who knows the URL and demo credentials can open the preview. Do not use these credentials for real administration. Remove the demo-mode block before treating the portal as production-ready.
 
 The live admin login remains Firebase Email/Password plus the `rentRoomTools/admins/{uid}` allowlist. Site settings are stored at `rentRoomTools/siteSettings`; the current public frontend does not yet consume every setting, so saving them does not automatically change every public page.
+
+## 6. Enable managed hero/logo uploads and directory items
+
+The admin **Content studio** supports:
+- Uploading a homepage hero image and logo to Firebase Storage.
+- Saving their public download URLs in `rentRoomTools/branding`.
+- Adding and deleting custom directory cards in `rentRoomTools/customTools`. These cards link to an existing page or HTTPS resource; they do not create calculator formulas or pages automatically.
+
+### Realtime Database rules
+The `database.rules.json` file includes public read and admin-allowlisted write access for `branding` and `customTools`. Merge these child rules into the existing project rules, preserving all Nexora paths and checking for broad parent grants.
+
+### Storage setup and admin claim
+1. Enable Firebase Storage in the Firebase Console and confirm the configured bucket.
+2. Deploy the supplied `storage.rules` rules to that bucket.
+3. The Storage rules require the Firebase Authentication custom claim `admin: true`. This is intentionally separate from the RTDB UID allowlist: Storage rules cannot read the Realtime Database admin list.
+4. Set the custom claim only from a trusted server or Cloud Function using the Firebase Admin SDK, after verifying the owner UID. Never set claims from browser code or expose a service-account key in this repository.
+5. Re-authenticate the owner account after the claim is set, then test one small image upload and verify that the homepage displays it.
+
+Example trusted server-side operation (run only in a secured Admin SDK environment after checking the UID):
+```js
+await getAuth().setCustomUserClaims(OWNER_UID, { admin: true });
+```
+
+The Storage upload UI will return a permission error until Storage is enabled, rules are deployed, and the owner account has the custom claim. The demo login never uploads files or writes to Firebase.
