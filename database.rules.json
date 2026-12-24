@@ -20,6 +20,14 @@
           ".read": "auth != null && auth.uid === $uid",
           ".write": "auth != null && auth.uid === $uid"
         }
+      },
+      "branding": {
+        ".read": true,
+        ".write": "auth != null && root.child('rentRoomTools').child('admins').child(auth.uid).val() === true"
+      },
+      "customTools": {
+        ".read": true,
+        ".write": "auth != null && root.child('rentRoomTools').child('admins').child(auth.uid).val() === true"
       }
     }
   }
