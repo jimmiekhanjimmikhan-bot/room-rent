@@ -10,3 +10,16 @@ body{background:var(--bg);color:var(--ink);line-height:1.65}.top{z-index:50;back
 .tool-visual{margin:22px 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.tool-visual h2{margin:4px 0 14px}.tool-visual svg{display:block;width:100%;max-width:540px;margin:12px auto}.tool-visual .muted{font-size:12px;color:var(--muted)}.swatch-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.color-swatch{min-width:0}.color-swatch span{display:block;height:82px;border-radius:10px;border:1px solid #0001}.color-swatch b,.color-swatch small{display:block;font-size:11px;margin-top:6px}.color-swatch small{color:var(--muted);font:10px monospace;overflow-wrap:anywhere}
 :root[data-theme="dark"]{--bg:#171715;--paper:#22221f;--ink:#f5f2eb;--muted:#b9b5aa;--line:#414039;--green:#769b89;--gold:#d98b70;color-scheme:dark}
 @media(max-width:560px){.swatch-row{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-visual{padding:16px}}
+
+/* Calculator form: keep every field visible and tappable on phones/tablets */
+@media(max-width:760px){
+ .wrap{min-width:0;max-width:100%;padding-left:16px;padding-right:16px}
+ .panel{min-width:0;padding:16px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .grid .field{min-width:0}
+ .grid .field input{min-width:0;width:100%;font-size:16px}
+ .grid>button{grid-column:1/-1;width:100%;min-height:52px}
+ .nav{min-width:0}
+ .links{max-width:100%;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+}
+@media(max-width:380px){.grid{grid-template-columns:minmax(0,1fr)}}
